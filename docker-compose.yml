@@ -1,0 +1,19 @@
+services:
+  otp-service:
+    container_name: skilledgelms-otp-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "4000:3000"   # Recommended
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    networks:
+      - skilled_network
+
+networks:
+  skilled_network:
+    driver: bridge
